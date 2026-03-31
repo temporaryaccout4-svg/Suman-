@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry 💗</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Dark overlay to make text visible */
+.overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+    color: pink;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-100vh); opacity: 0;}
+}
+
+/* Message box */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    z-index: 2;
+}
+
+h1 {
+    font-size: 2.8em;
+    text-shadow: 0 0 10px black;
+}
+
+p {
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.6;
+    text-shadow: 0 0 5px black;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff1e4d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>I'm Really Sorry 💗</h1>
+
+    <p>
+        Sorry for my yesterday's rude behavior.<br>
+        I know you are hurt. I am really sorry.<br><br>
+
+        From today, I will never show that behaviour again.  
+        It's my promise.<br><br>
+
+        Please forgive me.  
+        From now you will see me changed.<br><br>
+
+        I will not do anything that hurts or irritates you.<br><br>
+
+        Please smile again and make everything fresh 🌸<br><br>
+
+        <b>Forgive me, my special person 💗💗</b>
+    </p>
+
+    <button onclick="showMessage()">Click if you forgive me 💖</button>
+</div>
+
+<script>
+// Floating hearts (ONLY hearts now, no text bug)
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗"; // FIXED
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 300);
+
+// Button click
+function showMessage() {
+    alert("Thank you 💗 I promise to be better!");
+}
+</script>
+
+</body>
+  </html>
